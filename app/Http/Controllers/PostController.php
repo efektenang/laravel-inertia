@@ -9,10 +9,8 @@ use Illuminate\Http\Request;
 
 class PostController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index(Request $request)
+
+    public function getAll(Request $request)
     {
         sleep(1);
         $perPage = $request->input('per_page', 5);
@@ -21,8 +19,14 @@ class PostController extends Controller
             ->paginate($perPage)
             ->withQueryString();
 
+        return response()->json($posts);
+    }
+    /**
+     * Display a listing of the resource.
+     */
+    public function index(Request $request)
+    {
         return inertia('Posts/Index', [
-            'posts' => $posts,
             'title' => 'Posts List',
         ]);
     }
